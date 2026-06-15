@@ -1,0 +1,259 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff0f5, #ffe6cc, #f0fff0);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Back Button */
+.back-btn {
+  padding: 15px;
+}
+
+.back-btn button {
+  padding: 10px 16px;
+  border: none;
+  background-color: #333;
+  color: white;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.back-btn button:hover {
+  background-color: #d35400;
+  transform: translateY(-2px);
+}
+
+/* Container */
+.container {
+  padding: 30px;
+}
+
+/* Product Section */
+#product-cart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+/* Product Card */
+.product-cart {
+  background-color: #fff;
+  text-align: center;
+  min-height: 230px;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.product-cart:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+}
+
+.product-cart img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.product-cart h4 {
+  padding-top: 10px;
+  font-size: 0.9rem;
+  color: #222;
+}
+
+.product-cart p {
+  padding-top: 6px;
+  font-size: 0.78rem;
+  color: #666;
+}
+
+/* Product Buttons */
+.product-cart button {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  background-color: #333;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.product-cart button:hover {
+  background-color: #d35400;
+  transform: scale(1.05);
+}
+
+.product-cart button:active {
+  transform: scale(0.95);
+}
+
+/* Quantity Buttons */
+.quantity {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.qty-plus,
+.qty-minus {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  font-size: 1rem;
+  line-height: 26px;
+}
+
+/* Cart */
+.cart {
+  margin-top: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #eee;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.cart ul {
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+.cart li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+/* Confirm Button */
+#confirm-btn {
+  background-color: #d35400;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+#confirm-btn:hover {
+  background-color: #b84300;
+  transform: translateY(-2px);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  animation: popUp 0.3s ease;
+}
+
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+/* Tablet */
+@media screen and (max-width: 1000px) {
+  #product-cart {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 700px) {
+  .container {
+    padding: 12px;
+  }
+
+  #product-cart {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product-cart {
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+  }
+
+  .product-cart img {
+    height: 170px;
+  }
+
+  .cart {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .modal-content {
+    padding: 22px;
+  }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 400px) {
+  .product-cart img {
+    height: 140px;
+  }
+
+  .product-cart {
+    padding: 8px;
+  }
+
+  .modal-content {
+    padding: 15px;
+  }
+}
